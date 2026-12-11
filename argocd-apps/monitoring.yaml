@@ -14,8 +14,8 @@ spec:
     helm:
       releaseName: mon
       valueFiles:
-      - \$values/monitoring/kube-prometheus-stack/values-mon.yaml
-      - \$values/monitoring/kube-prometheus-stack/values-grafana-secret.yaml
+      - $values/monitoring/kube-prometheus-stack/values-mon.yaml
+      - $values/monitoring/kube-prometheus-stack/values-grafana-secret.yaml
   - repoURL: https://github.com/BonDyka/gitops-demo.git
     targetRevision: main
     ref: values
