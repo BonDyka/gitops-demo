@@ -1,0 +1,28 @@
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    nodeSelector:
+      kubernetes.io/hostname: hmsvr
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        memory: 192Mi
+  config:
+    route:
+      receiver: "null"
+      group_by: ["alertname", "namespace"]
+      group_wait: 10s
+      group_interval: 1m
+      repeat_interval: 1h
+      routes:
+        - receiver: webhook
+          matchers:
+            - 'team="lab"'
+    receivers:
+      - name: "null"
+      - name: webhook
+        webhook_configs:
+          - url: http://webhook-sink.monitoring.svc.cluster.local:8080/
+            send_resolved: true

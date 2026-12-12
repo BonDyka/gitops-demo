@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: lab-rules
+  namespace: monitoring
+  labels:
+    release: mon
+spec:
+  groups:
+    - name: lab
+      rules:
+        - alert: LabDeploymentUnavailable
+          expr: kube_deployment_status_replicas_unavailable{namespace="alerts-demo"} > 0
+          for: 1m
+          labels:
+            severity: warning
+            team: lab
+          annotations:
+            summary: "Недоступные реплики: {{ $labels.deployment }}"
+            description: "В {{ $labels.namespace }}/{{ $labels.deployment }} недоступных реплик: {{ $value }}"

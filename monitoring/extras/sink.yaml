@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webhook-sink
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webhook-sink
+  template:
+    metadata:
+      labels:
+        app: webhook-sink
+    spec:
+      containers:
+        - name: sink
+          image: python:3.12-alpine
+          command: ["python", "-u", "-c"]
+          args:
+            - |
+              import http.server
+              class H(http.server.BaseHTTPRequestHandler):
+                  def do_POST(self):
+                      n = int(self.headers.get("Content-Length", 0))
+                      print(self.rfile.read(n).decode(), flush=True)
+                      self.send_response(200)
+                      self.end_headers()
+                  def log_message(self, *a):
+                      pass
+              http.server.HTTPServer(("",8080),H).serve_forever()
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 96Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: webhook-sink
+  namespace: monitoring
+spec:
+  selector:
+    app: webhook-sink
+  ports:
+    - port: 8080

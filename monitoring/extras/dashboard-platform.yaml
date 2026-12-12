@@ -1,0 +1,28 @@
+apiVersion: v1
+data:
+  platform-overview.json: |
+    {
+      "title": "Platform Overview",
+      "uid": "platform-overview",
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "30s",
+      "time": {"from": "now-1h", "to": "now"},
+      "panels": [
+        {"id": 1, "type": "stat", "title": "Targets up",
+         "gridPos": {"x": 0, "y": 0, "w": 6, "h": 5},
+         "datasource": {"type": "prometheus", "uid": "prometheus"},
+         "targets": [{"refId": "A", "expr": "sum(up)", "datasource": {"type": "prometheus", "uid": "prometheus"}}]},
+        {"id": 2, "type": "timeseries", "title": "Memory by namespace",
+         "gridPos": {"x": 6, "y": 0, "w": 18, "h": 9},
+         "datasource": {"type": "prometheus", "uid": "prometheus"},
+         "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
+         "targets": [{"refId": "A", "expr": "sum by (namespace) (container_memory_working_set_bytes{container!=\"\"})", "legendFormat": "{{namespace}}", "datasource": {"type": "prometheus", "uid": "prometheus"}}]}
+      ]
+    }
+kind: ConfigMap
+metadata:
+  labels:
+    grafana_dashboard: "1"
+  name: platform-dashboard
+  namespace: monitoring
