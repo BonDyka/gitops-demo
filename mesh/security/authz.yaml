@@ -10,7 +10,7 @@ spec:
   rules:
   - from:
     - source:
-        principals: ["cluster.local/ns/mesh-app/sa/frontend"]
+        principals: ["cluster.local/ns/mesh-app/sa/fronted"]
     to:
     - operation:
         methods: ["GET"]
