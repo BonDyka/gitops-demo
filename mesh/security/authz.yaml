@@ -1,0 +1,17 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: echo-allow-frontend
+  namespace: mesh-app
+spec:
+  selector:
+    matchLabels: {app: echo}
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals: ["cluster.local/ns/mesh-app/sa/frontend"]
+    to:
+    - operation:
+        methods: ["GET"]
+        paths: ["/public", "/public/*"]
