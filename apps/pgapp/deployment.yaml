@@ -32,7 +32,7 @@ spec:
         command: ["/bin/sh", "-c"]
         args:
         - |
-          psql -q -c "create table if not exists heartbeat(id serial primary key, ts timestamptz default now(), who text)"
+          until psql -q -c "create table if not exists heartbeat(id serial primary key, ts timestamptz default now(), who text)"; do echo "db not ready, retry"; sleep 3; done
           while true; do
             out=`psql -qAt -c "insert into heartbeat(who) values ('$HOSTNAME') returning id" 2>&1`
             if [ $? -eq 0 ]; then echo "`date +%T` ok id=$out"; else echo "`date +%T` FAIL $out"; fi
@@ -40,7 +40,7 @@ spec:
           done
         readinessProbe:
           exec:
-            command: ["psql", "-qAt", "-c", "select 1"]
+            command: ["psql", "-qAt", "-c", "select 1 from heartbeat limit 1"]
           periodSeconds: 10
           timeoutSeconds: 5
           failureThreshold: 3
