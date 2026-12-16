@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: pg-app-cred
+  namespace: gitops-demo
+spec:
+  encryptedData:
+    password: AgBMe+aCLks3w1Anywkgo8/zPRoFroTV5WXA0AY2EZTvUm2T//TYYKbfFaubd9pJrmaRHAu2E4sQ0vN70veImh4hL0V4/7ihKPRQueoGx1OURJBp94GypHw8pNB+6VP7gYy5jaBEUhi5cCslZlLjvbvI1i33173jhAyAHyTrg3bmEkxlmatcZQqI9kiUmkIdRotXgXGtzu6Ch79zJ5M3R39KWco8HXWd1pavZkiTQR/kvYySW5Bgd1JNAkNM80IO0HgbxuphwuUdWFqJGwzgJx7NhXGoGoZcvbg/MP4gU2jdi4Sy7WysU7ehdFzTdOxfJSJV0RUj2A+h0Om1YTG2597BbRpc1ngR5ok5uiP4kKCpApNSvzPa7o6gGssZUQDDYguw3dplrry6HoDflzW83eSq2cYjFomZBQ+Pu/X93+vYTdZ1zFREzSh/942so/Rz+STOr8AGps/j0k2Cwuqm7QA6d+XHCTIuYQFRMdWafaguW2GBuXIQtxb/DPSBy8ZP5JOiDVcUu67F88ecxpggWozV15FSyX0Gk39+60NamXe196kMO7ePJwvfI3JpKmkBeW+n4GOmCs77Ib2UOXJplFYdGBP3zpcqG0DcSBoPB13molKkW6t9QQSxEonknxhyBAU7odyYDBJLyIZyMy4HMJsDfQjmDK+XZSLo/wT6+4PPihYTMCGk+VCOr1iHEBeRNmv7NWiKEaSIBH1EkJOflI3ZBqU2xX7cbe3OdrVTvGsBZL7q9N41TWCXFsLbWOwK8DJXg5spknC3wFVrxskLgj3r
+  template:
+    metadata:
+      name: pg-app-cred
+      namespace: gitops-demo
