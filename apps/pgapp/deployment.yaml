@@ -12,7 +12,7 @@ spec:
     metadata:
       labels:
         app: pgapp
-        pg-demo-client: "true"
+        pg-demo-client: "false"
     spec:
       securityContext:
         runAsNonRoot: true
